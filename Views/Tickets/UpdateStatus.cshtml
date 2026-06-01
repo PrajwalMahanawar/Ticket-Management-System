@@ -1,0 +1,23 @@
+@model TicketStatusViewModel
+@{
+    ViewData["Title"] = "Update Status";
+}
+
+<section class="form-panel">
+    <h1>Update Status</h1>
+    <p>@Model.TicketTitle</p>
+
+    <form asp-action="UpdateStatus" method="post" class="form">
+        <input type="hidden" asp-for="TicketId" />
+        <input type="hidden" asp-for="TicketTitle" />
+
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<TicketStatus>()"></select>
+        <span asp-validation-for="Status" class="validation"></span>
+
+        <div class="button-row">
+            <button type="submit" class="primary">Save Status</button>
+            <a asp-action="Details" asp-route-id="@Model.TicketId">Cancel</a>
+        </div>
+    </form>
+</section>

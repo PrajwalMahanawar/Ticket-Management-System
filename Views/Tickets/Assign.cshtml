@@ -1,0 +1,25 @@
+@model TicketAssignViewModel
+@{
+    ViewData["Title"] = "Assign Ticket";
+}
+
+<section class="form-panel">
+    <h1>Assign Ticket</h1>
+    <p>@Model.TicketTitle</p>
+
+    <form asp-action="Assign" method="post" class="form">
+        <input type="hidden" asp-for="TicketId" />
+        <input type="hidden" asp-for="TicketTitle" />
+
+        <label asp-for="AssignedToId"></label>
+        <select asp-for="AssignedToId" asp-items="Model.Agents">
+            <option value="">Unassigned</option>
+        </select>
+        <span asp-validation-for="AssignedToId" class="validation"></span>
+
+        <div class="button-row">
+            <button type="submit" class="primary">Save Assignment</button>
+            <a asp-action="Details" asp-route-id="@Model.TicketId">Cancel</a>
+        </div>
+    </form>
+</section>

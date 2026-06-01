@@ -1,0 +1,41 @@
+@model Ticket
+@{
+    ViewData["Title"] = "Ticket Details";
+}
+
+<section class="detail-header">
+    <div>
+        <h1>@Model.Title</h1>
+        <p>Created by @Model.CreatedBy?.Name on @Model.CreatedAt.ToLocalTime().ToString("f")</p>
+    </div>
+    <span class="badge">@Model.Status</span>
+</section>
+
+<section class="details-grid">
+    <div>
+        <h2>Description</h2>
+        <p>@Model.Description</p>
+    </div>
+    <aside>
+        <dl>
+            <dt>Priority</dt>
+            <dd>@Model.Priority</dd>
+            <dt>Assigned To</dt>
+            <dd>@(Model.AssignedTo?.Name ?? "Unassigned")</dd>
+            <dt>Last Updated</dt>
+            <dd>@(Model.UpdatedAt?.ToLocalTime().ToString("g") ?? "Not updated")</dd>
+        </dl>
+    </aside>
+</section>
+
+<div class="button-row">
+    <a asp-action="Index">Back</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="link-button" asp-action="Assign" asp-route-id="@Model.Id">Assign Ticket</a>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Agent"))
+    {
+        <a class="primary link-button" asp-action="UpdateStatus" asp-route-id="@Model.Id">Update Status</a>
+    }
+</div>
